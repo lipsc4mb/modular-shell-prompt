@@ -1,0 +1,13 @@
+{
+  "segments": ["git", "exit"],
+  "git": {
+    "dirty_marker": "*",
+    "detached_head": "short-hash",
+    "show_clean": true
+  },
+  "exit": {
+    "signal_labels": true,
+    "hide_zero": true,
+    "label_format": "[%s]"
+  }
+}
