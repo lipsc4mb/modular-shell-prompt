@@ -50,6 +50,15 @@ test_join_skips_empty() {
     fi
 }
 
+test_reset_state() {
+    _PROMPT_GIT="branch"
+    _PROMPT_EXIT="[1]"
+    _prompt_reset_state
+    if [[ -n "${_PROMPT_GIT}${_PROMPT_EXIT}" ]]; then
+        fail "reset should clear prompt state"
+    fi
+}
+
 test_exit_clean() {
     _prompt_exit_segment 0
     if [[ -n "${_PROMPT_EXIT}" ]]; then
@@ -104,6 +113,7 @@ test_git_outside_repo() {
 
 test_color_wraps
 test_join_skips_empty
+test_reset_state
 test_exit_clean
 test_exit_code
 test_exit_signal
